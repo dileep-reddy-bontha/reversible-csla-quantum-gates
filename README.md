@@ -1,6 +1,6 @@
 # 16-bit Hybrid Reversible Carry Select Adder (CSLA) using Quantum Gates
 
-A square-root reversible carry select adder built from reversible (quantum) gates, modeled in Verilog, validated on FPGA and analyzed at transistor level with Cadence tools.
+A square-root reversible carry select adder built from reversible (quantum) gates, modeled in Verilog HDL, validated on FPGA and analyzed at transistor level with Cadence tools.
 
 ## Idea
 
@@ -24,18 +24,6 @@ The design was verified on FPGA hardware with Vivado, using Virtual I/O (VIO) an
 ![ILA hardware waveform: 10 + 20 = 30](ila_waveform.jpg)
 
 ![Vivado post-implementation summary, including debug cores](vivado_summary.jpg)
-
-## Source code
-
-| File | Description |
-|---|---|
-| [CSLA_RBEC.v](CSLA_RBEC.v) | **Proposed design:** each carry select block uses one ripple carry adder (Cin = 0) and a Reversible Binary Excess-1 Converter (Cin = 1) built from Peres and Feynman gates |
-| [CSLA.v](CSLA.v) | Baseline for comparison: two ripple carry adders in each carry select block |
-| [tb_CSLA.v](tb_CSLA.v) | Self-checking testbench (corner cases and 10,000 random vectors) |
-
-Structure: 2 (RCA) + 2 + 3 + 4 + 5 = 16 bits, with registered outputs. Gates are modelled behaviorally.
-
-To simulate in Vivado, add `CSLA_RBEC.v` (or `CSLA.v`, not both) and `tb_CSLA.v`, set `tb_CSLA` as the simulation top and run all.
 
 ## Paper
 
