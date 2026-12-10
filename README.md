@@ -13,17 +13,15 @@ Existing square-root reversible CSLAs use a ripple carry adder (RCA) block for b
 
 ## Source code
 
-[CSLA.v](CSLA.v) - Verilog for the 16-bit square-root CSLA with registered outputs (clock and asynchronous reset).
-
-| Module | Role |
+| File | Description |
 |---|---|
-| `HNG` | Full adder (behavioral model of the HNG gate's sum and carry) |
-| `COG` | 2:1 multiplexer (behavioral model of the COG gate's selection) |
-| `rca_2bit` to `rca_5bit` | Ripple carry adders built from `HNG` |
-| `csla_2bit` to `csla_5bit` | Carry select blocks |
-| `CSLA` | Top level: 2 (RCA) + 2 + 3 + 4 + 5 = 16 bits |
+| [CSLA_RBEC.v](CSLA_RBEC.v) | **Proposed design:** each carry select block uses one ripple carry adder (Cin = 0) and a Reversible Binary Excess-1 Converter (Cin = 1) built from Peres and Feynman gates |
+| [CSLA.v](CSLA.v) | Baseline for comparison: two ripple carry adders in each carry select block |
+| [tb_CSLA.v](tb_CSLA.v) | Self-checking testbench (corner cases and 10,000 random vectors) |
 
-This code uses two ripple carry adders (Cin = 0 and Cin = 1) in each carry select block. The RBEC replacement for the Cin = 1 path, described above and in the paper, is not part of this file.
+Structure: 2 (RCA) + 2 + 3 + 4 + 5 = 16 bits, with registered outputs. Gates are modelled behaviorally.
+
+To simulate in Vivado, add `CSLA_RBEC.v` (or `CSLA.v`, not both) and `tb_CSLA.v`, set `tb_CSLA` as the simulation top and run all.
 
 ## Paper
 
