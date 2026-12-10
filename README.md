@@ -11,6 +11,20 @@ Existing square-root reversible CSLAs use a ripple carry adder (RCA) block for b
 - **Metrics considered:** quantum cost, garbage outputs, ancillary inputs, delay
 - **Implementation:** Verilog HDL, FPGA validation, Cadence transistor-level analysis
 
+## Results (from the paper)
+
+| Metric | Existing (dual RCA) | Proposed (RCA + RBEC) | Improvement |
+|---|---|---|---|
+| Quantum cost | 252 | 212 | 15.87% |
+| Garbage outputs | 78 | 60 | 23.08% |
+| Ancilla inputs | 48 | 44 | 8.33% |
+
+The design was verified on FPGA hardware with Vivado, using Virtual I/O (VIO) and Integrated Logic Analyzer (ILA) cores. Timing was met with no failing endpoints.
+
+![ILA hardware waveform: 10 + 20 = 30](ila_waveform.jpg)
+
+![Vivado post-implementation summary, including debug cores](vivado_summary.jpg)
+
 ## Source code
 
 | File | Description |
